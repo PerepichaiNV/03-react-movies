@@ -9,8 +9,10 @@ interface SearchBarProps {
 export default function SearchBar({ onSubmit }: SearchBarProps) {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
     const form = event.currentTarget;
-    const query = (form.elements.namedItem('query') as HTMLInputElement).value.trim();
+    const input = form.elements.namedItem('query') as HTMLInputElement;
+    const query = input.value.trim();
 
     if (!query) {
       toast.error('Please enter your search query.');
